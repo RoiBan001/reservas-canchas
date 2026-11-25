@@ -1,0 +1,12 @@
+.env
+__pycache__/
+*.db
+.run/
+# El estado contiene valores (a veces sensibles): no se sube.
+*.tfstate
+*.tfstate.*
+.terraform/
+crash.log
+# Un plan guardado también puede contener valores sensibles.
+*.tfplan
+# OJO: .terraform.lock.hcl SÍ se sube: fija las versiones de los proveedores.

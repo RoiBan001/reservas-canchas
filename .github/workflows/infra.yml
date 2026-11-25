@@ -1,0 +1,21 @@
+name: infra
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        entorno: [desarrollo, pruebas]
+    defaults:
+      run:
+        working-directory: infra/envs/${{ matrix.entorno }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.17.2
+      - run: terraform fmt -check -recursive ../..
+      - run: terraform init -backend=false
+      - run: terraform validate
